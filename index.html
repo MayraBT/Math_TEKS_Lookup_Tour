@@ -40,12 +40,19 @@
   #notice{margin:0;padding-left:18px;font-size:15px;color:var(--ink)}
   #notice li{margin:5px 0}
   #notice:empty{display:none}
+  #links{display:grid;gap:10px;margin-top:14px}
+  #links:empty{display:none}
+  #links a.tool{display:block;border:1.5px solid var(--navy);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fff}
+  #links a.tool:hover,#links a.tool:focus-visible{background:#f3f6fa;outline:none;box-shadow:0 3px 12px rgba(31,58,95,.14)}
+  #links .k{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+  #links b{display:block;font-size:18px;color:var(--navy);margin:2px 0}
+  #links .u{font-size:14px;color:var(--ink-2)}
   #ctl{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);align-items:center;flex-wrap:wrap}
-  #ctl button{font:inherit;font-size:15px;border-radius:9px;padding:8px 14px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  #ctl button{font:inherit;font-size:14.5px;border-radius:9px;padding:8px 11px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
   #ctl button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
   #ctl button:disabled{opacity:.45;cursor:default}
   #play[aria-pressed="true"]{background:#fff4cf;border-color:var(--gold)}
-  #voice{margin-left:auto}
+  #voice{margin-left:auto;order:3}
   #voice[aria-pressed="false"]{color:var(--ink-2)}
   #hint{font-size:12.5px;color:var(--ink-2);padding:0 18px 12px}
   #stage{position:relative;min-width:0;background:var(--paper)}
@@ -55,6 +62,7 @@
   @media (max-width:860px){
     #tour{grid-template-columns:1fr;grid-template-rows:auto 1fr}
     #panel{border-right:0;border-bottom:1px solid var(--line);max-height:46vh}
+    #tour.final #panel{max-height:82vh}
     #card{padding:12px 16px}
     #card h2{font-size:19px}
     #say{font-size:15px}
@@ -97,6 +105,7 @@
       <h2 id="title"></h2>
       <p id="say"></p>
       <ul id="notice"></ul>
+      <div id="links"></div>
     </div>
     <div id="ctl">
       <button id="back">Back</button>
@@ -197,6 +206,9 @@ eureka:{g:'g3', std:'3.3F', les:'M5.L22', steps:[
   go:async()=>{ W.clearStd&&W.clearStd(); H.view('perf'); await sleep(350); H.top(); H.hl(D.getElementById('ptab'),'start'); }},
  {tag:'Summary', t:'What teachers can do with it', say:'Plan from the Exit Ticket, check it against STAAR, reteach with the grade before, extend with the grade after, support emergent bilinguals, and bring it all to the PLC. Grade 5 standards also link to the Carnegie TEKS Lookup for Grade 6.',
   notice:['Pick any grade, any standard: everything shown here works the same way.'],
+  go:async()=>{ H.view('les'); H.top(); H.clear(); }},
+ {tag:'Get started', t:'Open the tools', say:'Both tools are ready to use. Open them from these links, bookmark them, and share them with your team.',
+  notice:[], links:[{href:'https://tinyurl.com/lookup-Eureka',k:'Elementary · Kindergarten–Grade 5',name:'Eureka TEKS Lookup',url:'tinyurl.com/lookup-Eureka'},{href:'https://tinyurl.com/lookup-Carnegie',k:'Secondary · Grade 6–Algebra II',name:'Carnegie TEKS Lookup',url:'tinyurl.com/lookup-Carnegie'}],
   go:async()=>{ H.view('les'); H.top(); H.clear(); }}
 ]},
 carnegie:{g:'g6', std:'6.4B', les:'M2.T1.L3', steps:[
@@ -247,6 +259,9 @@ carnegie:{g:'g6', std:'6.4B', les:'M2.T1.L3', steps:[
   go:async()=>{ W.clearStd&&W.clearStd(); H.view('perf'); await sleep(350); H.top(); H.hl(D.getElementById('ptab'),'start'); }},
  {tag:'Summary', t:'What teachers can do with it', say:'Plan each lesson with its TIG, check it against STAAR, reteach from the elementary roots, extend with the next course, and bring it all to the PLC. The same tool covers Grade 8, Algebra I, Geometry and Algebra II.',
   notice:['Pick any course, any standard: everything shown here works the same way.'],
+  go:async()=>{ H.view('les'); H.top(); H.clear(); }},
+ {tag:'Get started', t:'Open the tools', say:'Both tools are ready to use. Open them from these links, bookmark them, and share them with your team.',
+  notice:[], links:[{href:'https://tinyurl.com/lookup-Carnegie',k:'Secondary · Grade 6–Algebra II',name:'Carnegie TEKS Lookup',url:'tinyurl.com/lookup-Carnegie'},{href:'https://tinyurl.com/lookup-Eureka',k:'Elementary · Kindergarten–Grade 5',name:'Eureka TEKS Lookup',url:'tinyurl.com/lookup-Eureka'}],
   go:async()=>{ H.view('les'); H.top(); H.clear(); }}
 ]}};
 const T=()=>TRACKS[track];
@@ -271,6 +286,8 @@ async function show(n){
   const S=T().steps; i=Math.max(0,Math.min(n,S.length-1)); const s=S[i];
   $('tag').textContent=s.tag; $('title').textContent=s.t; $('say').textContent=s.say;
   $('notice').innerHTML=(s.notice||[]).map(x=>`<li>${x}</li>`).join('');
+  $('tour').classList.toggle('final',!!(s.links&&s.links.length));
+  $('links').innerHTML=(s.links||[]).map(l=>`<a class="tool" href="${l.href}" target="_blank" rel="noopener"><span class="k">${l.k}</span><b>${l.name} ↗</b><span class="u">${l.url}</span></a>`).join('');
   $('count').textContent=`Step ${i+1} of ${S.length}`; document.querySelector('#bar i').style.width=((i+1)/S.length*100)+'%';
   $('back').disabled=i===0; $('next').textContent=i===S.length-1?'Finish':'Next';
   $('card').scrollTop=0;
