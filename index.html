@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEKS Lookup · Guided tour</title>
+<style>
+  :root{--navy:#1f3a5f;--navy-2:#2c4f7c;--ink:#1c2330;--ink-2:#5b6577;--line:#d5dbe5;--paper:#f6f7f9;--gold:#f2b705;--teal:#0f7c78}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+  /* start screen */
+  #start{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:linear-gradient(180deg,#f3f6fa,#fff)}
+  #start .box{max-width:900px;width:100%}
+  #start h1{font-size:34px;line-height:1.15;margin:0 0 8px;color:var(--navy)}
+  #start p.lead{font-size:18px;color:var(--ink-2);margin:0 0 26px;max-width:62ch}
+  .tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .track{border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit}
+  .track:hover,.track:focus-visible{border-color:var(--navy);box-shadow:0 4px 18px rgba(31,58,95,.12);outline:none}
+  .track .k{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .track h2{margin:4px 0 6px;font-size:22px;color:var(--navy)}
+  .track p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+  .track ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+  .startnote{margin-top:22px;font-size:13.5px;color:var(--ink-2)}
+  /* tour */
+  #tour{display:none;height:100%;grid-template-columns:380px 1fr}
+  #tour.on{display:grid}
+  #panel{display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fff;min-height:0}
+  #ptop{padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+  #ptop .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  #trackname{font-weight:700;color:var(--navy);font-size:14px}
+  #home{border:0;background:none;color:var(--ink-2);cursor:pointer;font:inherit;font-size:13px;padding:2px 4px}
+  #bar{height:5px;background:#e8ecf2;border-radius:3px;margin-top:10px;overflow:hidden}
+  #bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+  #count{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+  #card{padding:18px 20px;overflow:auto;flex:1}
+  #tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a5a00;background:#fff4cf;border:1px solid #f2d572;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+  #card h2{margin:0 0 10px;font-size:23px;line-height:1.2;color:var(--navy)}
+  #say{font-size:16.5px;margin:0 0 14px}
+  #notice{margin:0;padding-left:18px;font-size:15px;color:var(--ink)}
+  #notice li{margin:5px 0}
+  #notice:empty{display:none}
+  #ctl{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);align-items:center;flex-wrap:wrap}
+  #ctl button{font:inherit;font-size:15px;border-radius:9px;padding:8px 14px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  #ctl button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+  #ctl button:disabled{opacity:.45;cursor:default}
+  #play[aria-pressed="true"]{background:#fff4cf;border-color:var(--gold)}
+  #voice{margin-left:auto}
+  #voice[aria-pressed="false"]{color:var(--ink-2)}
+  #hint{font-size:12.5px;color:var(--ink-2);padding:0 18px 12px}
+  #stage{position:relative;min-width:0;background:var(--paper)}
+  #frame{border:0;width:100%;height:100%;display:block;background:#fff}
+  #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(246,247,249,.85);font-size:15px;color:var(--ink-2)}
+  #loading[hidden]{display:none}
+  @media (max-width:860px){
+    #tour{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    #panel{border-right:0;border-bottom:1px solid var(--line);max-height:46vh}
+    #card{padding:12px 16px}
+    #card h2{font-size:19px}
+    #say{font-size:15px}
+    #start h1{font-size:27px}
+  }
+</style>
+</head>
+<body>
+<section id="start">
+  <div class="box">
+    <h1>TEKS Lookup · Guided tour</h1>
+    <p class="lead">A short walk through the teacher TEKS Lookup tools: how a teacher plans a lesson, checks it against how the TEKS are tested, supports students who need more or less, and helps emergent bilinguals. The tour runs the real tools, so what you see is what teachers get.</p>
+    <div class="tracks">
+      <button class="track" data-track="eureka">
+        <span class="k">Elementary · Kindergarten–Grade 5</span>
+        <h2>Eureka TEKS Lookup</h2>
+        <p>Example: Grade 3, equivalent fractions (3.3F).</p>
+        <ul><li>Plan from the Exit Ticket</li><li>Released STAAR items</li><li>Lessons in Grade 2 and Grade 4</li><li>Look-fors, probing questions, sentence stems in English and Spanish</li></ul>
+      </button>
+      <button class="track" data-track="carnegie">
+        <span class="k">Secondary · Grade 6–Algebra II</span>
+        <h2>Carnegie TEKS Lookup</h2>
+        <p>Example: 6th Grade Advanced, ratios and rates (6.4B).</p>
+        <ul><li>Plan a lesson and open its TIG</li><li>Released STAAR items</li><li>Elementary roots and Grade 7 lessons</li><li>Look-fors, probing questions, sentence stems</li></ul>
+      </button>
+    </div>
+    <p class="startnote">About 5 minutes per track. Turn on your sound: a voice reads each step. Press <b>Play</b> to watch it run, or use <b>Next</b> and <b>Back</b>; you can click inside the tool at any time. Teacher and TIG links open the curriculum in a new tab and need a district Google sign-in.</p>
+  </div>
+</section>
+
+<section id="tour" aria-live="polite">
+  <aside id="panel">
+    <div id="ptop">
+      <div class="row"><span id="trackname"></span><button id="home" title="Choose a track">All tours</button></div>
+      <div id="bar"><i></i></div>
+      <div id="count"></div>
+    </div>
+    <div id="card">
+      <span id="tag"></span>
+      <h2 id="title"></h2>
+      <p id="say"></p>
+      <ul id="notice"></ul>
+    </div>
+    <div id="ctl">
+      <button id="back">Back</button>
+      <button id="play" aria-pressed="false">▶ Play</button>
+      <button id="voice" aria-pressed="true" title="Turn the spoken narration on or off">🔊 Voice on</button>
+      <button id="next" class="pri">Next</button>
+    </div>
+    <div id="hint">Click inside the tool to explore; Play pauses while you do. Arrow keys also move between steps.</div>
+  </aside>
+  <main id="stage">
+    <iframe id="frame" title="TEKS Lookup tool"></iframe>
+    <div id="loading">Opening the tool…</div>
+  </main>
+</section>
+
+<script>
+/* The tour drives the live teacher tools in the frame. It must be served from the same site as the tools
+   (mayrabt.github.io), so the frame can be opened to the right grade, standard and section. */
+const TOOL={eureka:'/Eureka_Teacher/', carnegie:'/Carnegie_Teacher/'};
+const NAME={eureka:'Eureka TEKS Lookup · Elementary', carnegie:'Carnegie TEKS Lookup · Secondary'};
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let W=null, D=null;          // tool window and document
+let track=null, i=0, playing=false, timer=null, token=0;
+
+/* ---------- helpers that act on the tool ---------- */
+const H={
+  async course(g){ const s=D.getElementById('courseSel'); if(s.value===g) return; s.value=g; s.dispatchEvent(new Event('change',{bubbles:true})); await sleep(350); },
+  clear(){ D.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl')); },
+  hl(el,block='center'){ H.clear(); if(!el) return; el.classList.add('tour-hl'); el.scrollIntoView({block,behavior:'smooth'}); },
+  view(v){ W.showView(v); },
+  std(code){ W.selectStd(code); },
+  closeSecs(){ D.querySelectorAll('#detail details.sec').forEach(d=>d.open=false); },
+  sec(name){ H.closeSecs(); const d=[...D.querySelectorAll('#detail details.sec')].find(x=>(x.dataset.sec||'').startsWith(name)); if(d) d.open=true; return d; },
+  row(id){ return D.getElementById('les-'+id); },
+  grade(label){ return [...D.querySelectorAll('li.vgh')].find(x=>x.querySelector('.gname')&&x.querySelector('.gname').textContent===label); },
+  group(label,until){ /* grade headers from label to until, with their standards and lessons, wrapped for one highlight */
+    const h=H.grade(label); if(!h) return null; const els=[h]; let n=h.nextElementSibling; const end=until||label;
+    let inEnd=label===end; while(n&&!(n.classList.contains('vgh')&&inEnd)){ els.push(n); if(n.classList.contains('vgh')&&n.querySelector('.gname').textContent===end) inEnd=true; n=n.nextElementSibling; }
+    const last=els[els.length-1]; const r1=h.getBoundingClientRect(), r2=last.getBoundingClientRect();
+    let box=D.getElementById('tour-box'); if(!box){ box=D.createElement('div'); box.id='tour-box'; D.body.appendChild(box); }
+    const sx=W.scrollX, sy=W.scrollY; Object.assign(box.style,{left:(Math.min(r1.left,r2.left)+sx-4)+'px',top:(r1.top+sy-4)+'px',width:(Math.max(r1.right,r2.right)-Math.min(r1.left,r2.left)+8)+'px',height:(r2.bottom-r1.top+8)+'px'});
+    box.hidden=false; return {box,first:h}; },
+  hideBox(){ const b=D.getElementById('tour-box'); if(b) b.hidden=true; },
+  top(){ W.scrollTo({top:0,behavior:'smooth'}); }
+};
+
+/* ---------- the two tracks ---------- */
+const TRACKS={
+eureka:{g:'g3', std:'3.3F', les:'M5.L22', steps:[
+ {tag:'Welcome', t:'Every Eureka lesson, Kindergarten to Grade 5', say:'The Eureka TEKS Lookup puts every Eureka lesson next to its TEKS, the released STAAR items, and classroom look-fors. Teachers start by picking their grade at the top. We will follow a Grade 3 teacher planning equivalent fractions.',
+  notice:['One grade at a time: everything on the page stays on the grade you pick.','Six ways in: By lesson, By standard, STAAR performance, Teaching moves, Full grid, and search.'],
+  go:async()=>{ H.view('les'); H.top(); H.hl(D.getElementById('courseSel'),'start'); }},
+ {tag:'Planning', t:'Plan tomorrow’s lesson', say:'By lesson lists every lesson in order with its TEKS. Here is Module 5, Lesson 22: equivalent fractions on the number line.',
+  notice:['● the lesson’s Exit Ticket assesses this TEKS.','○ students use it in the lesson, but the Exit Ticket does not assess it.'],
+  go:async()=>{ W.openLesson(T().les); await sleep(400); H.hl(H.row(T().les)); }},
+ {tag:'Planning', t:'Start from the Exit Ticket', say:'Each lesson says what its Exit Ticket asks. For Lesson 22, students use a number line and words to explain why 1 = 2/2 = 6/6. Plan backward from that.',
+  notice:['Every lesson, Kindergarten to Grade 5, has this “Why” line, written from a lesson-by-lesson reading of the Teacher Edition.'],
+  go:async()=>{ const r=H.row(T().les); H.hl(r); }},
+ {tag:'Planning', t:'Open the lesson itself', say:'Teacher ↗ opens the Eureka teacher edition for that lesson in a new tab, so the plan and the lesson sit side by side.',
+  notice:['Links need a district Google sign-in.'],
+  go:async()=>{ const r=H.row(T().les); H.hl(r&&r.querySelector('a.tig')||r); }},
+ {tag:'Planning', t:'One standard in depth', say:'Click any TEKS to open it in By standard: the student expectation, readiness or supporting, and everything the tool knows about it.',
+  notice:['3.3F is a readiness standard: equivalent fractions with denominators of 2, 3, 4, 6 and 8.'],
+  go:async()=>{ H.std(T().std); H.view('std'); await sleep(300); H.closeSecs(); H.top(); H.hl(D.querySelector('#detail'),'start'); }},
+ {tag:'PLC · STAAR', t:'How the TEKS is tested', say:'STAAR performance shows the released items for 3.3F, the percent of Texas students who answered correctly, and the most-chosen wrong answer. Compare them with the Exit Ticket: same thinking, same representations?',
+  notice:['Open an item to see the question.','The most-chosen wrong answer points to the misconception to plan for.'],
+  go:async()=>{ H.std(T().std); H.view('std'); const d=H.sec('STAAR performance'); await sleep(250); H.hl(d,'start'); }},
+ {tag:'Differentiation', t:'Reteach from the grade before', say:'Across grades shows how 3.3F grows from Grade 2 to Grade 4, with the lessons that teach each step. For students who need it, open a Grade 2 lesson to see how the idea was first taught and which models students already know.',
+  notice:['Teacher ↗ opens any grade’s lesson in a new tab: you never leave Grade 3.'],
+  go:async()=>{ H.std(T().std); H.view('std'); H.sec('Across grades'); await sleep(350); const g=H.group('Grade 2'); g&&g.first.scrollIntoView({block:'start',behavior:'smooth'}); await sleep(500); H.group('Grade 2'); }},
+ {tag:'Differentiation', t:'Extend with the grade after', say:'For students ready for more, the Grade 4 lessons show where equivalent fractions go next, a natural extension for Tier 1 students.',
+  notice:['Each lesson shows its ● or ○ and the related standard it teaches.'],
+  go:async()=>{ H.sec('Across grades'); await sleep(350); const g=H.group('Grade 4'); g&&g.first.scrollIntoView({block:'start',behavior:'smooth'}); await sleep(500); H.group('Grade 4'); }},
+ {tag:'STAAR', t:'Where the concept is hardest', say:'Performance across grade bands lines up released items for the same idea in Grades 3, 4 and 5, hardest first. Each item says where its TEKS is taught.',
+  notice:['Different tests and students in each grade: read it as where the concept is hardest, not as growth.'],
+  go:async()=>{ H.hideBox(); const d=H.sec('Performance across grade bands'); await sleep(300); H.hl(d,'start'); }},
+ {tag:'Emergent bilinguals', t:'Vocabulary in English and Spanish', say:'Academic vocabulary lists the words students need for the standard, in English and Spanish, with a star on words used on STAAR.',
+  notice:[],
+  go:async()=>{ const d=H.sec('Academic vocabulary'); await sleep(250); H.hl(d,'start'); }},
+ {tag:'Walkthroughs', t:'Look-fors: what you might see and hear', say:'Teaching moves starts with look-fors at a glance: what students might be doing and saying when they are learning this standard. They help any visitor, with or without a math background, understand the room.',
+  notice:['Suggestions, not a checklist, and not for evaluating teachers.'],
+  go:async()=>{ H.std(T().std); H.view('moves'); await sleep(350); H.top(); H.hl(D.querySelector('#mvDetail .glance')); }},
+ {tag:'Planning · PLC', t:'Misconceptions and how to address them', say:'Each standard lists common misconceptions, why students hold them, and a move that helps. For 3.3F: believing two-fourths and one-half are different amounts because the numbers are different.',
+  notice:[],
+  go:async()=>{ H.view('moves'); const h=[...D.querySelectorAll('#mvDetail h4.mvh')][0]; H.hl(h&&h.nextElementSibling||h,'start'); }},
+ {tag:'Differentiation', t:'Probing questions by tier', say:'Probing questions are written for Tier 1, Tier 2 and Tier 3, with questions to assess and to advance thinking, plus support moves for students who need more.',
+  notice:[],
+  go:async()=>{ H.view('moves'); H.hl(D.querySelector('#mvDetail table.pq'),'start'); }},
+ {tag:'Emergent bilinguals', t:'Sentence stems in English and Spanish', say:'Student sentence stems come in English and Spanish. Copy them for an anchor chart, or print the whole standard for a PLC.',
+  notice:['“Print this standard” makes a one-page handout.'],
+  go:async()=>{ H.view('moves'); H.hl(D.querySelector('#mvDetail ol.stems'),'center'); }},
+ {tag:'Year-long view', t:'The whole year at a glance', say:'Full grid is the dot chart: every lesson down the side, every TEKS across the top. Click a dot to open the standard.',
+  notice:[],
+  go:async()=>{ H.view('grid'); await sleep(300); H.top(); H.hl(D.querySelector('table.grid')||D.querySelector('#grid'),'start'); }},
+ {tag:'STAAR', t:'Every released item for the grade', say:'STAAR performance, with no standard picked, lists every released item for Grade 3 by TEKS. Sort by percent correct to see which standards need the most attention.',
+  notice:[],
+  go:async()=>{ W.clearStd&&W.clearStd(); H.view('perf'); await sleep(350); H.top(); H.hl(D.getElementById('ptab'),'start'); }},
+ {tag:'Summary', t:'What teachers can do with it', say:'Plan from the Exit Ticket, check it against STAAR, reteach with the grade before, extend with the grade after, support emergent bilinguals, and bring it all to the PLC. Grade 5 standards also link to the Carnegie TEKS Lookup for Grade 6.',
+  notice:['Pick any grade, any standard: everything shown here works the same way.'],
+  go:async()=>{ H.view('les'); H.top(); H.clear(); }}
+]},
+carnegie:{g:'g6', std:'6.4B', les:'M2.T1.L3', steps:[
+ {tag:'Welcome', t:'Every Carnegie lesson, Grade 6 to Algebra II', say:'The Carnegie TEKS Lookup puts every Carnegie lesson next to its TEKS, the released STAAR items, and classroom look-fors. Teachers pick their course at the top. We will follow a 6th Grade Advanced teacher planning ratios and rates.',
+  notice:['One course at a time: everything on the page stays on the course you pick.','Courses from Grade 6 through Algebra II, including the advanced courses.'],
+  go:async()=>{ H.view('les'); H.top(); H.hl(D.getElementById('courseSel'),'start'); }},
+ {tag:'Planning', t:'Plan tomorrow’s lesson', say:'By lesson lists every lesson by module and topic with its TEKS. Here is Module 2, Topic 1, Lesson 3: Oh, Yes, I Am the Muffin Man, determining equivalent ratios.',
+  notice:['● the TEKS is fully covered in the lesson; ○ partially covered (Carnegie’s TEKS chart).'],
+  go:async()=>{ W.openLesson(T().les); await sleep(400); H.hl(H.row(T().les)); }},
+ {tag:'Planning', t:'Open the lesson itself', say:'TIG ↗ opens the teacher version of the lesson in a new tab, so the plan and the lesson sit side by side.',
+  notice:['Links need a district Google sign-in.'],
+  go:async()=>{ const r=H.row(T().les); H.hl(r&&r.querySelector('a.tig')||r); }},
+ {tag:'Planning', t:'One standard in depth', say:'Click any TEKS to open it in By standard: the student expectation, readiness or supporting, and everything the tool knows about it.',
+  notice:['6.4B is a readiness standard: solving prediction and comparison problems with ratios and rates.'],
+  go:async()=>{ H.std(T().std); H.view('std'); await sleep(300); H.closeSecs(); H.top(); H.hl(D.querySelector('#detail'),'start'); }},
+ {tag:'PLC · STAAR', t:'How the TEKS is tested', say:'STAAR performance shows the released items for 6.4B, the percent of Texas students who answered correctly, and the most-chosen wrong answer. Compare them with the lesson’s assessment: same thinking, same representations?',
+  notice:['Open an item to see the question.','The most-chosen wrong answer points to the misconception to plan for.'],
+  go:async()=>{ H.std(T().std); H.view('std'); const d=H.sec('STAAR performance'); await sleep(250); H.hl(d,'start'); }},
+ {tag:'Differentiation', t:'The elementary roots', say:'Across grades shows how 6.4B grows from Grade 3. The Grade 3–5 standards link to the Eureka TEKS Lookup, so a teacher can see how students first met tables and patterns, and reteach from there.',
+  notice:['The Eureka lookup tool link opens in a new tab: you never leave 6th Grade Advanced.'],
+  go:async()=>{ H.std(T().std); H.view('std'); H.sec('Across grades'); await sleep(350); const g=H.group('Grade 3','Grade 5'); g&&g.first.scrollIntoView({block:'start',behavior:'smooth'}); await sleep(500); H.group('Grade 3','Grade 5'); }},
+ {tag:'Differentiation', t:'Extend with Grade 7', say:'The Grade 7 lessons show where ratio reasoning goes next: proportional relationships and percent problems. A natural extension for students ready for more.',
+  notice:['TIG ↗ opens any lesson in a new tab.'],
+  go:async()=>{ H.sec('Across grades'); await sleep(350); const g=H.group('Grade 7'); g&&g.first.scrollIntoView({block:'start',behavior:'smooth'}); await sleep(500); H.group('Grade 7'); }},
+ {tag:'STAAR', t:'Where the concept is hardest', say:'Performance across grade bands lines up released items for the same idea in Grades 6, 7 and 8, hardest first. Each item says where its TEKS is taught.',
+  notice:['Different tests and students in each grade: read it as where the concept is hardest, not as growth.'],
+  go:async()=>{ H.hideBox(); const d=H.sec('Performance across grade bands'); await sleep(300); H.hl(d,'start'); }},
+ {tag:'Vocabulary', t:'Academic vocabulary', say:'Academic vocabulary lists the words students need for the standard, with a star on words used on STAAR.',
+  notice:[],
+  go:async()=>{ const d=H.sec('Academic vocabulary'); await sleep(250); H.hl(d,'start'); }},
+ {tag:'Walkthroughs', t:'Look-fors: what you might see and hear', say:'Teaching moves starts with look-fors at a glance: what students might be doing and saying when they are learning this standard. They help any visitor, with or without a math background, understand the room.',
+  notice:['Suggestions, not a checklist, and not for evaluating teachers.'],
+  go:async()=>{ H.std(T().std); H.view('moves'); await sleep(350); H.top(); H.hl(D.querySelector('#mvDetail .glance')); }},
+ {tag:'Planning · PLC', t:'Misconceptions and how to address them', say:'Each standard lists common misconceptions, why students hold them, and a move that helps. For 6.4B: additive reasoning, such as thinking that if 3 apples cost $2, then 6 apples cost $5.',
+  notice:[],
+  go:async()=>{ H.view('moves'); const h=[...D.querySelectorAll('#mvDetail h4.mvh')][0]; H.hl(h&&h.nextElementSibling||h,'start'); }},
+ {tag:'Differentiation', t:'Probing questions by tier', say:'Probing questions are written for Tier 1, Tier 2 and Tier 3, with questions to assess and to advance thinking, plus support moves for students who need more.',
+  notice:[],
+  go:async()=>{ H.view('moves'); H.hl(D.querySelector('#mvDetail table.pq'),'start'); }},
+ {tag:'Discourse', t:'Student sentence stems', say:'Sentence stems help students explain their reasoning with precise language. Copy them for an anchor chart, or print the whole standard for a PLC.',
+  notice:['“Print this standard” makes a one-page handout.'],
+  go:async()=>{ H.view('moves'); H.hl(D.querySelector('#mvDetail ol.stems'),'center'); }},
+ {tag:'Year-long view', t:'The whole course at a glance', say:'Full grid is the dot chart: every lesson down the side, every TEKS across the top. Click a dot to open the standard.',
+  notice:[],
+  go:async()=>{ H.view('grid'); await sleep(300); H.top(); H.hl(D.querySelector('table.grid')||D.querySelector('#grid'),'start'); }},
+ {tag:'STAAR', t:'Every released item for the course', say:'STAAR performance, with no standard picked, lists every released Grade 6 item by TEKS. Sort by percent correct to see which standards need the most attention.',
+  notice:[],
+  go:async()=>{ W.clearStd&&W.clearStd(); H.view('perf'); await sleep(350); H.top(); H.hl(D.getElementById('ptab'),'start'); }},
+ {tag:'Summary', t:'What teachers can do with it', say:'Plan each lesson with its TIG, check it against STAAR, reteach from the elementary roots, extend with the next course, and bring it all to the PLC. The same tool covers Grade 8, Algebra I, Geometry and Algebra II.',
+  notice:['Pick any course, any standard: everything shown here works the same way.'],
+  go:async()=>{ H.view('les'); H.top(); H.clear(); }}
+]}};
+const T=()=>TRACKS[track];
+
+/* ---------- tour engine ---------- */
+function injectStyle(){
+  const st=D.createElement('style');
+  st.textContent=`.tour-hl{outline:3px solid #f2b705!important;outline-offset:4px;border-radius:8px;box-shadow:0 0 0 4px rgba(242,183,5,.25)!important;scroll-margin:90px;transition:outline-color .3s}
+  #tour-box{position:absolute;z-index:50;pointer-events:none;border:3px solid #f2b705;border-radius:10px;box-shadow:0 0 0 4px rgba(242,183,5,.25)}`;
+  D.head.appendChild(st);
+  D.addEventListener('pointerdown',()=>{ if(playing) setPlay(false); },true);
+}
+function load(t){
+  return new Promise(res=>{
+    const f=$('frame'); $('loading').hidden=false;
+    f.onload=async()=>{ W=f.contentWindow; D=f.contentDocument; injectStyle(); await sleep(500); await H.course(T().g); $('loading').hidden=true; res(); };
+    f.src=TOOL[t];
+  });
+}
+async function show(n){
+  const my=++token; clearTimeout(timer);
+  const S=T().steps; i=Math.max(0,Math.min(n,S.length-1)); const s=S[i];
+  $('tag').textContent=s.tag; $('title').textContent=s.t; $('say').textContent=s.say;
+  $('notice').innerHTML=(s.notice||[]).map(x=>`<li>${x}</li>`).join('');
+  $('count').textContent=`Step ${i+1} of ${S.length}`; document.querySelector('#bar i').style.width=((i+1)/S.length*100)+'%';
+  $('back').disabled=i===0; $('next').textContent=i===S.length-1?'Finish':'Next';
+  $('card').scrollTop=0;
+  try{ H.hideBox(); await H.course(T().g); await s.go(); }catch(e){ console.warn('step',i,e); }
+  if(my!==token) return;
+  (window.__log=window.__log||[]).push({step:i,t:performance.now()});
+  speak();
+  if(playing) schedule();
+}
+/* ---------- voice ---------- */
+const AUD=new Audio(); AUD.preload='auto';
+let voice=true, DUR={};
+try{ if(localStorage.getItem('tourVoice')==='off') voice=false; }catch(e){}
+fetch('audio/durations.json').then(r=>r.json()).then(d=>DUR=d).catch(()=>{});
+const clip=n=>`audio/${track}_${String(n+1).padStart(2,'0')}.mp3`;
+function speak(){ AUD.pause(); if(!voice||!track) return; AUD.src=clip(i); AUD.currentTime=0; AUD.play().catch(()=>{}); }
+function setVoice(on){ voice=on; $('voice').setAttribute('aria-pressed',on); $('voice').textContent=on?'🔊 Voice on':'🔇 Voice off';
+  try{ localStorage.setItem('tourVoice',on?'on':'off'); }catch(e){}
+  if(on) speak(); else AUD.pause(); if(playing) schedule(); }
+function dur(s){ /* with voice: the length of the step's narration plus a short pause; without: reading time */
+  if(voice&&AUD.ended) return 1400;
+  if(voice){ const left=AUD.src&&isFinite(AUD.duration)&&AUD.duration>0?AUD.duration-AUD.currentTime:((DUR[track]||[])[i]||0); if(left>0) return left*1000+1400; }
+  const words=(s.say+' '+(s.notice||[]).join(' ')).split(/\s+/).length; return Math.max(9000,Math.min(22000,words/2.4*1000)); }
+function schedule(){ clearTimeout(timer); const S=T().steps; timer=setTimeout(()=>{ if(i<S.length-1) show(i+1); else setPlay(false); },dur(S[i])); }
+function setPlay(on){ playing=on; $('play').setAttribute('aria-pressed',on); $('play').textContent=on?'❚❚ Pause':'▶ Play'; clearTimeout(timer);
+  if(on){ if(voice&&AUD.paused&&AUD.src&&AUD.currentTime>0&&!AUD.ended) AUD.play().catch(()=>{}); schedule(); } else AUD.pause(); }
+async function start(t,autoplay){
+  track=t; $('start').hidden=true; $('start').style.display='none'; $('tour').classList.add('on'); $('trackname').textContent=NAME[t];
+  history.replaceState(null,'','#'+t+(autoplay?'/play':''));
+  await load(t); await show(0); if(autoplay) setPlay(true);
+}
+document.querySelectorAll('.track').forEach(b=>b.addEventListener('click',()=>start(b.dataset.track,false)));
+$('next').addEventListener('click',()=>{ if(i<T().steps.length-1) show(i+1); else { setPlay(false); location.hash=''; location.reload(); } });
+$('back').addEventListener('click',()=>show(i-1));
+$('play').addEventListener('click',()=>setPlay(!playing));
+$('voice').addEventListener('click',()=>setVoice(!voice));
+setVoice(voice);
+$('home').addEventListener('click',()=>{ AUD.pause(); location.hash=''; location.reload(); });
+document.addEventListener('keydown',e=>{ if(!track) return; if(e.key==='ArrowRight') $('next').click(); if(e.key==='ArrowLeft'&&i>0) show(i-1); if(e.key===' '&&e.target===document.body){ e.preventDefault(); setPlay(!playing); } });
+{ const m=location.hash.match(/^#(eureka|carnegie)(\/play)?/); if(m) start(m[1],!!m[2]); }
+</script>
+</body>
+</html>
