@@ -55,6 +55,11 @@
   #voice{margin-left:auto;order:3}
   #voice[aria-pressed="false"]{color:var(--ink-2)}
   #hint{font-size:12.5px;color:var(--ink-2);padding:0 18px 12px}
+  #tlinks{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:8px 18px 12px;border-top:1px solid var(--line);font-size:13.5px}
+  #tlinks span{color:var(--ink-2);font-weight:600}
+  #tlinks a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  #tour.final #tlinks{display:none}
+  .startlinks{margin-top:10px;font-size:14px}.startlinks a{color:var(--navy);font-weight:600}
   #stage{position:relative;min-width:0;background:var(--paper)}
   #frame{border:0;width:100%;height:100%;display:block;background:#fff}
   #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(246,247,249,.85);font-size:15px;color:var(--ink-2)}
@@ -67,6 +72,8 @@
     #card h2{font-size:19px}
     #say{font-size:15px}
     #start h1{font-size:27px}
+    #hint{display:none}
+    #tlinks{padding:6px 16px 8px;font-size:13px}
   }
 </style>
 </head>
@@ -90,6 +97,7 @@
       </button>
     </div>
     <p class="startnote">About 5 minutes per track. Turn on your sound: a voice reads each step. Press <b>Play</b> to watch it run, or use <b>Next</b> and <b>Back</b>; you can click inside the tool at any time. Teacher and TIG links open the curriculum in a new tab and need a district Google sign-in.</p>
+    <p class="startlinks">Open the tools: <a href="https://tinyurl.com/lookup-Eureka" target="_blank" rel="noopener">Eureka TEKS Lookup</a> · <a href="https://tinyurl.com/lookup-Carnegie" target="_blank" rel="noopener">Carnegie TEKS Lookup</a></p>
   </div>
 </section>
 
@@ -114,6 +122,7 @@
       <button id="next" class="pri">Next</button>
     </div>
     <div id="hint">Click inside the tool to explore; Play pauses while you do. Arrow keys also move between steps.</div>
+    <div id="tlinks"><span>Open the tools:</span><a id="tl1" target="_blank" rel="noopener"></a><a id="tl2" target="_blank" rel="noopener"></a></div>
   </aside>
   <main id="stage">
     <iframe id="frame" title="TEKS Lookup tool"></iframe>
@@ -321,7 +330,7 @@ function schedule(){ clearTimeout(timer); const S=T().steps; timer=setTimeout(()
 function setPlay(on){ playing=on; $('play').setAttribute('aria-pressed',on); $('play').textContent=on?'❚❚ Pause':'▶ Play'; clearTimeout(timer);
   if(on){ if(voice&&AUD.paused&&AUD.src&&AUD.currentTime>0&&!AUD.ended) AUD.play().catch(()=>{}); schedule(); } else AUD.pause(); }
 async function start(t,autoplay){
-  track=t; $('start').hidden=true; $('start').style.display='none'; $('tour').classList.add('on'); $('trackname').textContent=NAME[t];
+  track=t; $('start').hidden=true; $('start').style.display='none'; $('tour').classList.add('on'); $('trackname').textContent=NAME[t]; { const L={eureka:['https://tinyurl.com/lookup-Eureka','Eureka TEKS Lookup'],carnegie:['https://tinyurl.com/lookup-Carnegie','Carnegie TEKS Lookup']}; const o=t==='eureka'?['eureka','carnegie']:['carnegie','eureka']; o.forEach((k,i)=>{ const a=$('tl'+(i+1)); a.href=L[k][0]; a.textContent=L[k][1]; }); }
   history.replaceState(null,'','#'+t+(autoplay?'/play':''));
   await load(t); await show(0); if(autoplay) setPlay(true);
 }
