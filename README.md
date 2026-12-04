@@ -12,4 +12,4 @@ af_heart) from `build/narration.json`:
     pip install kokoro-onnx soundfile
     python3 build/make_audio.py . path/to/kokoro-model-folder
 
-If you change a step's text in `index.html`, change its line in `build/narration.json` and remake the audio.
+If you change a step's text in `index.html`, change its line in `build/narration.json` and remake the audio. To add or remake only some clips, use `build/one_clip.py` (it updates `audio/durations.json`).

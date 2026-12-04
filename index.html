@@ -80,13 +80,13 @@
         <span class="k">Elementary · Kindergarten–Grade 5</span>
         <h2>Eureka TEKS Lookup</h2>
         <p>Example: Grade 3, equivalent fractions (3.3F).</p>
-        <ul><li>Plan from the Exit Ticket</li><li>Released STAAR items</li><li>Lessons in Grade 2 and Grade 4</li><li>Look-fors, probing questions, sentence stems in English and Spanish</li></ul>
+        <ul><li>Plan from the Exit Ticket</li><li>Released STAAR items</li><li>Lessons in Grade 2 and Grade 4</li><li>Look-fors, probing questions, sentence stems in English and Spanish</li><li>CRA diagrams and student templates</li></ul>
       </button>
       <button class="track" data-track="carnegie">
         <span class="k">Secondary · Grade 6–Algebra II</span>
         <h2>Carnegie TEKS Lookup</h2>
         <p>Example: 6th Grade Advanced, ratios and rates (6.4B).</p>
-        <ul><li>Plan a lesson and open its TIG</li><li>Released STAAR items</li><li>Elementary roots and Grade 7 lessons</li><li>Look-fors, probing questions, sentence stems</li></ul>
+        <ul><li>Plan a lesson and open its TIG</li><li>Released STAAR items</li><li>Elementary roots and Grade 7 lessons</li><li>Look-fors, probing questions, sentence stems</li><li>CRA diagrams and student templates</li></ul>
       </button>
     </div>
     <p class="startnote">About 5 minutes per track. Turn on your sound: a voice reads each step. Press <b>Play</b> to watch it run, or use <b>Next</b> and <b>Back</b>; you can click inside the tool at any time. Teacher and TIG links open the curriculum in a new tab and need a district Google sign-in.</p>
@@ -195,6 +195,9 @@ eureka:{g:'g3', std:'3.3F', les:'M5.L22', steps:[
  {tag:'Differentiation', t:'Probing questions by tier', say:'Probing questions are written for Tier 1, Tier 2 and Tier 3, in English and Spanish, with questions to assess and to advance thinking, plus support moves for students who need more.',
   notice:[],
   go:async()=>{ H.view('moves'); H.hl(D.querySelector('#mvDetail table.pq'),'start'); }},
+ {tag:'Planning · PLC', t:'Concrete, representational, abstract', say:'Concrete, representational, abstract shows tools for each stage, then a drawn diagram, a worked example, and the lesson that teaches the standard. For 3.3F: halves, fourths and eighths lined up at the same point. Print student template gives students a one-page sheet to draw their own model.',
+  notice:['“Print student template” makes a one-page sheet for students.'],
+  go:async()=>{ H.view('moves'); await sleep(250); H.hl(D.querySelector('#mvDetail .cravis'),'center'); }},
  {tag:'Emergent bilinguals', t:'Sentence stems in English and Spanish', say:'Student sentence stems come in English and Spanish. Copy them for an anchor chart, or print the whole standard for a PLC.',
   notice:['“Print this standard” makes a one-page handout.'],
   go:async()=>{ H.view('moves'); H.hl(D.querySelector('#mvDetail ol.stems'),'center'); }},
@@ -248,6 +251,9 @@ carnegie:{g:'g6', std:'6.4B', les:'M2.T1.L3', steps:[
  {tag:'Differentiation', t:'Probing questions by tier', say:'Probing questions are written for Tier 1, Tier 2 and Tier 3, with questions to assess and to advance thinking, plus support moves for students who need more.',
   notice:[],
   go:async()=>{ H.view('moves'); H.hl(D.querySelector('#mvDetail table.pq'),'start'); }},
+ {tag:'Planning · PLC', t:'Concrete, representational, abstract', say:'Concrete, representational, abstract shows tools for each stage, then a drawn diagram, a worked example, and the lesson that teaches the standard. For 6.4B: a ratio table of flour and muffins. Print student template gives students a one-page sheet to draw their own model.',
+  notice:['“Print student template” makes a one-page sheet for students.'],
+  go:async()=>{ H.view('moves'); await sleep(250); H.hl(D.querySelector('#mvDetail .cravis'),'center'); }},
  {tag:'Discourse', t:'Student sentence stems', say:'Sentence stems help students explain their reasoning with precise language. Copy them for an anchor chart, or print the whole standard for a PLC.',
   notice:['“Print this standard” makes a one-page handout.'],
   go:async()=>{ H.view('moves'); H.hl(D.querySelector('#mvDetail ol.stems'),'center'); }},
